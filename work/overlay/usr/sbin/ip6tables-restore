@@ -1,0 +1,7 @@
+#!/bin/sh
+# ZenWiFi hardening wrapper: apply rules, then re-add LAN-only management guard
+PATH=/bin:/usr/bin:/sbin:/usr/sbin; export PATH
+/usr/sbin/xtables-multi ip6tables-restore "$@"
+r=$?
+/usr/sbin/zw_fw.sh 6 >/dev/null 2>&1
+exit $r

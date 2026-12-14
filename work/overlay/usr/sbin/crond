@@ -1,0 +1,8 @@
+#!/bin/sh
+# ZenWiFi hardening wrapper: enforce settings at boot, then start busybox crond
+# (exec via a symlink named "crond" so the process name stays "crond")
+PATH=/bin:/usr/bin:/sbin:/usr/sbin; export PATH
+/usr/sbin/zw_harden.sh >/dev/null 2>&1
+/usr/sbin/zw_fw.sh 4 >/dev/null 2>&1
+/usr/sbin/zw_fw.sh 6 >/dev/null 2>&1
+exec /usr/sbin/zw/crond "$@"
